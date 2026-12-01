@@ -17,8 +17,14 @@ from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging
+from nslsii.ophyd_async.devices import (
+    NSLS2StorageRing,
+    PPSShutter,
+    Shutter,
+    Slits,
+    XYStage,
+)
 from nslsii.ophyd_async.providers import NSLS2PathProvider
-from nslsii.ophyd_async.devices import XYStage, Slits, Shutter, PPSShutter, NSLS2StorageRing
 from nslsii.utils import (
     ProposalIDPrompt,
     open_redis_client,
@@ -161,7 +167,7 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
 
     hfm = FocusingMirror("XF:04IDA-OP:1{Mir:HFM")
     vfm = FocusingMirror("XF:04IDA-OP:1{Mir:VFM")
-    dpp =  DPP("XF:04IDA-OP:1{DPP")
+    dpp = DPP("XF:04IDA-OP:1{DPP")
 
 
 # Subscribe the best effort callback
