@@ -104,9 +104,10 @@ class DPP(MotorizedStage):
     pitch: A[Motor, AxisSuffix("Pitch")]
 
     def __init__(self, prefix: str, name: str = ""):
-        self.dpp_components = DeviceVector(
-            {i: DPPSingle(prefix, cast(Literal[1, 2], i)) for i in range(1, 3)}
-        )
+        with self.add_children_as_readables():
+            self.dpp_components = DeviceVector(
+                {i: DPPSingle(prefix, cast(Literal[1, 2], i)) for i in range(1, 3)}
+            )
         super().__init__(prefix, name=name)
 
 
