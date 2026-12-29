@@ -18,6 +18,8 @@ from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging
 from nslsii.ophyd_async.devices import (
+    EigerDetector,
+    Eiger2DriverIO,
     NSLS2StorageRing,
     PPSShutter,
     Shutter,
@@ -168,6 +170,9 @@ with init_devices(mock=MOCK, timeout=2.0, on_connect_hook=print_connection_statu
     hfm = FocusingMirror("XF:04IDA-OP:1{Mir:HFM")
     vfm = FocusingMirror("XF:04IDA-OP:1{Mir:VFM")
     dpp = DPP("XF:04IDA-OP:1{DPP")
+
+    eiger3 = EigerDetector("XF:04D1-ES{Det:Eig3}", ADWriterFactory.hdf(path_provider, writer_name="frames"),
+                            driver_cls=Eiger2DriverIO, name="eiger3")
 
 
 # Subscribe the best effort callback
