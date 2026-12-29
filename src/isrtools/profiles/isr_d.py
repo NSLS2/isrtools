@@ -17,7 +17,6 @@ from bluesky_tiled_plugins import TiledWriter
 from IPython.core.getipython import get_ipython
 from IPython.terminal.interactiveshell import TerminalInteractiveShell
 from nslsii import configure_bluesky_json_logging
-from ophyd_async.epics.adcore import ADWriterFactory
 from nslsii.ophyd_async.devices import (
     EigerDetector,
     Eiger2DriverIO,
